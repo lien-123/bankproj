@@ -67,6 +67,7 @@ class PayeeListView(generics.ListAPIView):
 # -------------------
 @api_view(['POST'])
 @permission_classes([permissions.IsAuthenticated])
+@db_transaction.atomic
 def transfer_to_payee(request):
     user = request.user
     from_account_id = request.data.get('from_account_id')
