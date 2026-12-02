@@ -1,7 +1,14 @@
 # 網路銀行系統（Django 版）
 
-小組課程專案：模擬網路銀行的登入、查詢餘額、約定轉帳與交易紀錄功能。
-本 repo 是 **Django REST Framework 版本**；同一專案後續以 Spring Boot 重寫，請見 [bankproj4](https://github.com/lien-123/bankproj4)。
+本系統模擬網路銀行的登入、餘額查詢、約定轉帳與交易紀錄功能。本 repo 為以 Django REST Framework 開發的第一版原型；同一專案的最終版本以 Spring Boot 重寫，請見 [bankproj4](https://github.com/lien-123/bankproj4)。
+
+## 專案資訊
+
+| 項目 | 內容 |
+|---|---|
+| 類型 | 國立中央大學資管系「系統分析與設計」課程小組專案 |
+| 期間 | 2025 年 11 月 |
+| 我的角色 | 後端開發與前後端串接 |
 
 ## 我負責的部分
 - **後端 API 設計與實作**：帳戶、約定收款人、轉帳、交易紀錄等 REST API
@@ -16,11 +23,13 @@
 | 轉帳給約定收款人 | `POST /api/transfer/` |
 | 查詢交易紀錄 | `GET /api/transactions/` |
 
-## 技術重點
-- **交易一致性**：轉帳使用 `transaction.atomic()` 與 `select_for_update()`，扣款、入帳與交易紀錄在同一個資料庫交易中完成，避免餘額不一致
-- **權限控管**：API 預設需登入（`IsAuthenticated`），且只能操作自己名下的帳戶與收款人
-- **輸入驗證**：金額須為正數、餘額不足時拒絕轉帳
-- **資料模型**：Account、Payee、Transaction、AuditLog
+## 系統設計
+- **交易一致性**：轉帳使用 `transaction.atomic()` 與 `select_for_update()` 鎖定帳戶資料列，扣款、入帳與交易紀錄在同一個資料庫交易中完成，避免並行請求造成餘額不一致
+- **資料模型**：Account、Payee、Transaction
+
+## 安全設計
+- **存取控制**：API 預設需登入（`IsAuthenticated`），且使用者只能操作自己名下的帳戶與收款人
+- **輸入驗證**：轉帳金額須為正數，餘額不足時拒絕轉帳
 
 ## 技術棧
 Python · Django 5 · Django REST Framework · SQLite · HTML / JavaScript
